@@ -27,7 +27,7 @@
 </head>
 <body>
     <h1>Privacy Policy</h1>
-    <p class="last-updated">Effective Date: October 13, 2026</p>
+    <p class="last-updated">Effective Date: December 23, 2026</p>
 
     <section>
         <h2>1. Overview</h2>
@@ -37,8 +37,15 @@
     <section>
         <h2>2. Data Collection and Usage</h2>
         <p>We believe your personal fitness information belongs to you. All core fitness data you enter into the application — including your fitness profile (gender, age, weight, height, goal, experience level, available equipment), workout routines, exercise logs, sets, reps, RPE, body measurements, and custom routines — is <strong>stored locally on your device</strong>.</p>
-        <p>We do not transmit, sell, or store your personal workout history on our private servers. You have complete autonomy and control over your data.</p>
-        <p>When you use the AI workout generation feature, an anonymized summary of your goal, experience level, and available equipment is securely sent to our AI backend to create customized training plans. No personally identifiable information (such as your name, email, or device identifiers) is sent with these plan requests.</p>
+        <p>We do not sell your personal workout history. Core workout logs remain stored locally on your device unless you explicitly opt in to Cloud AI features.</p>
+        <p><strong>Cloud AI Features (Explicit Opt-In):</strong> Before sending any data to Cloud AI, the app asks for your explicit consent. If you decline, all non-AI workout tracking features continue to work normally. When you opt in and use Cloud AI chat, plan generation, or feedback tools, the following information may be transmitted over HTTPS:</p>
+        <ul>
+            <li>Your chat messages and any notes you type into AI-assisted fields (which may include injury or health details you choose to share).</li>
+            <li>Relevant workout context snapshot, such as your fitness goal, experience level, available equipment, body weight, current plan, and recent workout summaries (including total volume).</li>
+            <li>Basic app metadata (active screen, app version, language, timestamp, and device platform/OS version).</li>
+            <li>Feedback text and category when you confirm sending feedback via the <code>send_user_feedback</code> tool.</li>
+        </ul>
+        <p><strong>Anonymous Device Memory Storage:</strong> To keep AI context continuous across sessions without requiring an account or email, our gateway associates optional AI memories, extracted preferences, and short conversation summaries with a random, anonymous device session token (not your name or email) stored on Cloudflare D1 and Cloudflare KV. Each app's memory is isolated to that app.</p>
     </section>
 
     <section>
@@ -77,16 +84,21 @@
             <li><strong>Firebase Crashlytics:</strong> To collect crash reports and fix technical issues. <a href="https://firebase.google.com/terms/crashlytics" target="_blank" rel="noopener noreferrer">Firebase Crashlytics Terms & Privacy</a>.</li>
             <li><strong>Google AdMob:</strong> To display contextual advertisements. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.</li>
             <li><strong>Google Play In-App Billing:</strong> To securely process subscriptions and in-app purchases. Handled directly by Google Play.</li>
+            <li><strong>Cloudflare Workers &amp; Workers AI (Meta Llama):</strong> Hosts our AI gateway, processes opted-in AI chat/workout requests, and stores anonymous session-scoped AI memories and conversation summaries (Cloudflare D1 and KV). <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare Privacy Policy</a>.</li>
+            <li><strong>Google Gemini (Optional Fallback):</strong> Used only as a backup AI model provider when primary Workers AI inference is unavailable. <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener noreferrer">Google Gemini API Terms &amp; Privacy</a>.</li>
         </ul>
     </section>
 
     <section>
-        <h2>5. Data Retention and Deletion</h2>
-        <p>Your fitness logs, custom exercises, routines, and profile metrics are stored locally on your device and are not stored on our remote servers. You can permanently delete all your data at any time by:</p>
+        <h2>5. Data Retention, Consent Withdrawal, and Deletion</h2>
+        <p>Your core fitness logs, custom exercises, routines, and profile metrics are stored locally on your device. You can delete all local data at any time by clearing app storage in your device settings or uninstalling the application.</p>
+        <p><strong>Withdrawing AI Consent &amp; Deleting Server AI Data:</strong> You have full control over Cloud AI data sharing at any time inside the app:</p>
         <ul>
-            <li>Clearing the app's cache and data in your device's <em>Settings &gt; Apps &gt; FitCoach AI &gt; Storage &gt; Clear Data</em>, or</li>
-            <li>Uninstalling the application from your device.</li>
+            <li><strong>Pause AI (Revoke Consent):</strong> In AI settings, turn off AI and select <em>Pause AI</em> to immediately stop sending requests to Cloud AI while keeping saved data.</li>
+            <li><strong>Turn Off &amp; Delete All AI Data:</strong> Select <em>Turn off &amp; delete data</em> (with confirmation) to revoke consent, clear local AI chat history, and permanently delete your anonymous session's AI profile, memories, and conversation summaries from our servers (<code>DELETE /v1/user/memory</code>).</li>
+            <li><strong>Forget Specific Topics or Items:</strong> Ask the AI assistant in chat to forget a specific topic (previewed and confirmed before deletion), or edit/delete individual memory entries in the AI memory view.</li>
         </ul>
+        <p>Anonymous AI session tokens expire after 30 days (renewable for up to 365 days), and KV cache entries automatically expire after 90 days of inactivity.</p>
         <p>For automatically collected diagnostic and analytics data via Firebase, data is pseudonymous, aggregated, and retained for up to 14 months before automated deletion.</p>
         <p>If you have contacted us directly via email (e.g., for technical support) and wish to request deletion of your communication records, please contact us at <strong>manhdung5a@gmail.com</strong>. We will fulfill your request within 30 business days.</p>
     </section>
